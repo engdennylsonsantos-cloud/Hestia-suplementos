@@ -1,0 +1,65 @@
+name: Verificar envio
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions: {}
+
+jobs:
+  verificar:
+    if: github.event.issue.pull_request == null
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: verificar-issue-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    steps:
+      - name: Baixar o repositório sem guardar credencial
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Preparar pasta temporária
+        run: echo "ENVIO_DIR=$RUNNER_TEMP/envio" >> "$GITHUB_ENV"
+
+      - name: Ler envio
+        id: ler
+        continue-on-error: true
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node scripts/ler-issue.mjs --out-dir "$ENVIO_DIR" --baixar
+
+      - name: Verificar pacote
+        id: verificar
+        if: steps.ler.outcome == 'success'
+        continue-on-error: true
+        env:
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: node scripts/verificar.mjs --zip "$ENVIO_DIR/pacote" --image "$ENVIO_DIR/imagem" --meta "$ENVIO_DIR/meta.json" --repo . --out "$ENVIO_DIR/resultado"
+
+      - name: Comentar resultado (um comentário atualizado por issue)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          marker='<!-- hestia-verificacao -->'
+          printf '%s\n\n' "$marker" > "$ENVIO_DIR/comentario.md"
+          if [ -f "$ENVIO_DIR/resultado/resultado.md" ]; then
+            cat "$ENVIO_DIR/resultado/resultado.md" >> "$ENVIO_DIR/comentario.md"
+          elif [ -f "$ENVIO_DIR/resultado.md" ]; then
+            cat "$ENVIO_DIR/resultado.md" >> "$ENVIO_DIR/comentario.md"
+          else
+            printf '%s\n' '### Verificação recusada' '' '- Não foi possível ler o envio.' >> "$ENVIO_DIR/comentario.md"
+          fi
+          jq -Rs '{body: .}' "$ENVIO_DIR/comentario.md" > "$ENVIO_DIR/body.json"
+          id=$(gh api --paginate "repos/$REPO/issues/$ISSUE_NUMBER/comments?per_page=100" \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and ((.body // \"\") | contains(\"$marker\"))) | .id" | tail -n1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" --input "$ENVIO_DIR/body.json" > /dev/null
+          else
+            gh api -X POST "repos/$REPO/issues/$ISSUE_NUMBER/comments" --input "$ENVIO_DIR/body.json" > /dev/null
+          fi

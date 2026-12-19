@@ -1,0 +1,102 @@
+name: Enviar suplemento / Submit add-in
+description: Envie um suplemento para o catálogo do Hestia / Submit an add-in to the Hestia catalog
+title: "[Suplemento] "
+labels: ["envio"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use **Enviar meu plugin…** no Hestia para preencher os campos e gerar a cópia `.zip` do pacote. Campos em texto simples, sem HTML.
+        Use **Submit my add-in…** in Hestia to fill the fields and create the `.zip` copy of the package. Plain text only, no HTML.
+  - type: input
+    id: nome
+    attributes:
+      label: Nome
+      description: Nome do suplemento / Add-in name (até 80 caracteres / up to 80 characters)
+      placeholder: Meu suplemento
+    validations:
+      required: true
+  - type: input
+    id: id
+    attributes:
+      label: ID
+      description: ID reverso-DNS em minúsculas do manifesto / Lowercase reverse-DNS manifest id
+      placeholder: dev.exemplo.meu-suplemento
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão
+      description: Versão semver do manifesto / Semver manifest version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: descricao_pt
+    attributes:
+      label: Descrição (PT)
+      description: Até 200 caracteres, texto simples / Up to 200 characters, plain text
+    validations:
+      required: true
+  - type: input
+    id: descricao_en
+    attributes:
+      label: Descrição (EN)
+      description: Até 200 caracteres, texto simples / Up to 200 characters, plain text
+    validations:
+      required: true
+  - type: input
+    id: autor
+    attributes:
+      label: Autor
+      description: Nome do autor / Author name (até 120 caracteres / up to 120 characters)
+    validations:
+      required: true
+  - type: dropdown
+    id: licenca
+    attributes:
+      label: Licença livre / Free license
+      description: Licença livre obrigatória / Free license required
+      options:
+        - MIT
+        - Apache-2.0
+        - BSD-2-Clause
+        - BSD-3-Clause
+        - ISC
+        - MPL-2.0
+        - Unlicense
+        - CC0-1.0
+        - Zlib
+        - GPL-2.0-only
+        - GPL-3.0-only
+        - LGPL-2.1-only
+        - LGPL-3.0-only
+        - AGPL-3.0-only
+    validations:
+      required: true
+  - type: checkboxes
+    id: declaracao
+    attributes:
+      label: Declaração
+      options:
+        - label: Declaro que o material é meu e tenho o direito de distribuí-lo. / I declare that the material is mine and I have the right to distribute it.
+          required: true
+        - label: Autorizo a distribuição pelo catálogo do Hestia. / I authorize distribution through the Hestia catalog.
+          required: true
+  - type: textarea
+    id: anexo_zip
+    attributes:
+      label: Anexo do pacote (.zip)
+      description: Arraste aqui a cópia `.zip` do pacote `.hestiapkg` (não renomeie para outra extensão). / Drag the `.zip` copy of the `.hestiapkg` package here (do not use another extension).
+      placeholder: Arraste o arquivo .zip aqui / Drag the .zip file here
+    validations:
+      required: true
+  - type: textarea
+    id: imagem
+    attributes:
+      label: Imagem
+      description: Imagem de capa PNG, JPEG ou WebP, até 500 KB. / Cover image PNG, JPEG or WebP, up to 500 KB.
+      placeholder: Arraste a imagem aqui / Drag the image here
+    validations:
+      required: true
