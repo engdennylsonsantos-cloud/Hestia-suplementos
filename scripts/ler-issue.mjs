@@ -11,6 +11,8 @@ import path from 'node:path';
 const MAX_PACOTE = 16 * 1024 * 1024;
 const MAX_IMAGEM = 500 * 1024;
 const HOST_ANEXO = 'github.com';
+/** Armazenamento do próprio GitHub para onde os anexos de imagem redirecionam. Endereço exato: outros do mesmo provedor são recusados. */
+const HOST_IMAGEM = 'github-production-user-asset-6210df.s3.amazonaws.com';
 const ASSET_RE = /^\/user-attachments\/assets\/[A-Za-z0-9-]+$/;
 const USER_FILE_RE = /^\/user-attachments\/files\/[0-9]+\/([^/]+)$/;
 const LEGACY_FILE_RE = /^\/[A-Za-z0-9-]+\/[A-Za-z0-9._-]+\/files\/[0-9]+\/([^/]+)$/;
@@ -127,7 +129,8 @@ async function baixarLimitado(url, max, destino) {
   const res = await fetch(url, { redirect: 'follow', headers: { 'user-agent': 'Hestia-catalog-verifier' } });
   if (!res.ok) throw new Error(`O anexo não pôde ser baixado (HTTP ${res.status}).`);
   const finalUrl = new URL(res.url || url);
-  if (finalUrl.protocol !== 'https:' || !(finalUrl.hostname === 'github.com' || finalUrl.hostname.endsWith('.githubusercontent.com'))) {
+  const imagemDoGitHub = finalUrl.hostname === HOST_IMAGEM && ASSET_RE.test(new URL(url).pathname);
+  if (finalUrl.protocol !== 'https:' || !(finalUrl.hostname === 'github.com' || finalUrl.hostname.endsWith('.githubusercontent.com') || imagemDoGitHub)) {
     throw new Error('O anexo redirecionou para um endereço fora do GitHub.');
   }
   const declarado = Number(res.headers.get('content-length') ?? Number.NaN);
