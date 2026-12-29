@@ -1,9 +1,9 @@
 {
   "formatVersion": 1,
-  "generatedAt": "2026-12-29T19:20:23.279Z",
+  "generatedAt": "2026-12-29T19:52:10.469Z",
   "id": "dev.hestia.exportar-ingetrazo",
   "name": "Exportar para IngeTrazo (.igz)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "Equipe Hestia",
   "githubLogin": "engdennylsonsantos-cloud",
   "license": "MIT",
@@ -11,21 +11,27 @@
     "pt": "Exporta o modelo 3D para o IngeTrazo (.igz) com camadas, cores e classes IFC. Vegetação não é exportada.",
     "en": "Exports the 3D model to IngeTrazo (.igz) with layers, colors and IFC classes. No vegetation."
   },
-  "contentHash": "20fc869ba645a45725d170b309450ee7c02da423294b464b7130cad12e721d81",
+  "contentHash": "ac2248311e00b1567cae8053a4b51daed902d5d1fcdc4a6c4a0c1ddd564c4368",
   "permissions": [
     "model.read",
     "scene.read",
-    "io.export"
+    "io.file",
+    "jobs.run",
+    "ui.commands",
+    "ui.ribbon",
+    "ui.dialogs"
   ],
   "sensitiveUses": [
-    "contribui 1 exportadores"
+    "io.file: Lê e grava arquivos escolhidos pelo usuário",
+    "contribui 1 comandos",
+    "contribui 1 diálogos"
   ],
   "badge": "reviewed",
   "package": {
-    "fileName": "pacotes/dev.hestia.exportar-ingetrazo/1.0.0.hestiapkg",
-    "url": "https://raw.githubusercontent.com/engdennylsonsantos-cloud/Hestia-suplementos/main/pacotes/dev.hestia.exportar-ingetrazo/1.0.0.hestiapkg",
-    "size": 50002,
-    "sha256": "25f1dd3addf44201bf3d0e4a963566c8efa3b05868742c5f44cd9e3f2f715b46"
+    "fileName": "pacotes/dev.hestia.exportar-ingetrazo/1.1.0.hestiapkg",
+    "url": "https://raw.githubusercontent.com/engdennylsonsantos-cloud/Hestia-suplementos/main/pacotes/dev.hestia.exportar-ingetrazo/1.1.0.hestiapkg",
+    "size": 63114,
+    "sha256": "b6aaca96a727985be781f011218b13a6fb878a000552e32aa1d7739dc617b4ea"
   },
   "image": {
     "fileName": "imagens/dev.hestia.exportar-ingetrazo.png",
@@ -46,15 +52,15 @@
   "files": [
     {
       "path": "main.js",
-      "size": 42582
+      "size": 53282
     },
     {
       "path": "manifest.json",
-      "size": 863
+      "size": 2099
     },
     {
       "path": "README.md",
-      "size": 6249
+      "size": 7425
     }
   ]
 }

@@ -1,13 +1,13 @@
 # Ficha do suplemento Exportar para IngeTrazo (.igz)
 
 - **ID:** `dev.hestia.exportar-ingetrazo`
-- **Versão:** 1.0.0
+- **Versão:** 1.1.0
 - **Autor:** Equipe Hestia
 - **Login GitHub:** @engdennylsonsantos-cloud
 - **Licença:** MIT
 - **Runtime:** script
-- **Tamanho do pacote:** 50002 bytes
-- **SHA-256:** `25f1dd3addf44201bf3d0e4a963566c8efa3b05868742c5f44cd9e3f2f715b46`
+- **Tamanho do pacote:** 63114 bytes
+- **SHA-256:** `b6aaca96a727985be781f011218b13a6fb878a000552e32aa1d7739dc617b4ea`
 - **Imagem:** image/png, 192790 bytes
 
 ## Descrição (PT)
@@ -22,15 +22,21 @@ Exports the 3D model to IngeTrazo (.igz) with layers, colors and IFC classes. No
 
 - `model.read`
 - `scene.read`
-- `io.export`
+- `io.file`
+- `jobs.run`
+- `ui.commands`
+- `ui.ribbon`
+- `ui.dialogs`
 
 ## Usos sensíveis
 
-- contribui 1 exportadores
+- io.file: Lê e grava arquivos escolhidos pelo usuário
+- contribui 1 comandos
+- contribui 1 diálogos
 
 ## Arquivos
 
-- `main.js` (42582 bytes)
-- `manifest.json` (863 bytes)
-- `README.md` (6249 bytes)
+- `main.js` (53282 bytes)
+- `manifest.json` (2099 bytes)
+- `README.md` (7425 bytes)
 

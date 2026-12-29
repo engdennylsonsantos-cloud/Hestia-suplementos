@@ -1,11 +1,11 @@
 {
   "formatVersion": 1,
-  "generatedAt": "2026-12-29T19:20:23.295Z",
+  "generatedAt": "2026-12-29T19:52:10.492Z",
   "entries": [
     {
       "id": "dev.hestia.exportar-ingetrazo",
       "name": "Exportar para IngeTrazo (.igz)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "author": "Equipe Hestia",
       "license": "MIT",
       "description": {
@@ -14,14 +14,18 @@
       },
       "image": "https://raw.githubusercontent.com/engdennylsonsantos-cloud/Hestia-suplementos/main/imagens/dev.hestia.exportar-ingetrazo.png",
       "package": {
-        "url": "https://raw.githubusercontent.com/engdennylsonsantos-cloud/Hestia-suplementos/main/pacotes/dev.hestia.exportar-ingetrazo/1.0.0.hestiapkg",
-        "sha256": "25f1dd3addf44201bf3d0e4a963566c8efa3b05868742c5f44cd9e3f2f715b46",
-        "size": 50002
+        "url": "https://raw.githubusercontent.com/engdennylsonsantos-cloud/Hestia-suplementos/main/pacotes/dev.hestia.exportar-ingetrazo/1.1.0.hestiapkg",
+        "sha256": "b6aaca96a727985be781f011218b13a6fb878a000552e32aa1d7739dc617b4ea",
+        "size": 63114
       },
       "permissions": [
         "model.read",
         "scene.read",
-        "io.export"
+        "io.file",
+        "jobs.run",
+        "ui.commands",
+        "ui.ribbon",
+        "ui.dialogs"
       ],
       "badge": "reviewed"
     }
